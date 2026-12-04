@@ -61,7 +61,11 @@ Examples:
 - Excel Online (Business) connection for workbook operations.
 - HTTP authentication for LiteLLM or a VM-hosted agent.
 
-A connection authenticated as an employee may require that employee's consent and may create a per-user dependency. Prefer a centrally managed connection or shared/service identity where policy and licensing allow it.
+The framework maintainer's employee account is the default authentication identity for centrally maintained flows. Use its authorized connections and connection references rather than creating per-employee copies. Employee-specific authentication is reserved for exceptional cases: share the flow with the relevant employee as co-owner where appropriate and configure and test the required connection identity explicitly. Adding a co-owner alone does not change the connection identity or make an automated trigger run under that employee's identity. If distinct personal mailbox triggers are required, separate stable template instances such as Flow 1 may still be necessary.
+
+A BOT account and the `jarvis.agent` shared mailbox have been requested. Their provisioning, permissions, licensing and specific responsibilities remain to be evaluated. Do not assume the shared mailbox is itself a sign-in identity. Do not migrate existing connections automatically. The maintainer's employee account creates an availability and continuity dependency; document ownership, connection references and a recovery plan without granting unnecessary access.
+
+See [Decision 004](../decisions/004-connection-ownership.md).
 
 ## Configuration contract
 
