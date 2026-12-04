@@ -51,7 +51,7 @@ Agreed baseline:
 - Preserve the request envelope across reusable flow boundaries.
 - Return the same `requestId` that was received.
 - Pass the same `correlationId` through related operations so the end-to-end process can be traced.
-- Keep capability-specific input under `payload`.
+- Keep capability-specific input and per-execution runtime parameters under `payload`. Runtime parameters do not change persistent flow configuration or override access restrictions; validate them for each invocation. See [Decision 005](../decisions/005-configuration-standard.md).
 - Keep capability-specific output under `data`.
 - Do not put credentials, tokens, API keys or secrets in the request or response.
 - Validate required fields and payload shape before processing.
