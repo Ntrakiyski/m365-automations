@@ -53,6 +53,7 @@ This is the current working architecture. It can evolve as implementation constr
 
 - Flow 1, personal email forwarding, is implemented and working as the first reusable template. It currently lives outside a Power Platform Solution.
 - Power Platform Solutions are the chosen standard for new framework flows. Flow 1 predates this decision; whether to migrate it has not been decided.
+- Reusable flows support concurrent runs: parallel by default for independent work, with writes to shared Excel workbooks serialized.
 - A central shared mailbox named `jarvis.agent` has been requested as the initial email intake and outbound communication point. Its provisioning and final configuration are pending.
 - The other layers and modules are architectural candidates, not a claim that those flows have already been implemented.
 - AI execution options (Microsoft Copilot/AI capabilities, LiteLLM-hosted models and a VM-hosted agent) depend on licensing, permissions, endpoint design and data-handling approval.
