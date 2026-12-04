@@ -71,7 +71,40 @@ A webhook is an event notification mechanism; it is not automatically the same a
 | Integrate a VM-hosted agent | HTTP API endpoint |
 | Reuse a small operation inside a Solution | Child flow, where appropriate |
 
-## 6. Security and reliability
+## 6. Concurrent use of reusable flows
+
+The same cloud flow can be invoked by multiple parent flows or external callers at the same time. Power Automate creates separate run instances; each run has its own trigger inputs, action context and variables. A reusable flow does not need to be copied for each caller.
+
+Concurrency is subject to the flow's trigger settings, Power Platform limits, licensing and connector/service throttling.
+
+Microsoft documents these trigger concurrency settings:
+- Concurrency control is off by default.
+- With concurrency control off, there is no configured per-trigger concurrent-run cap, but platform and connector limits still apply.
+- When enabled, the degree of parallelism can be set from 1 to 100; the default is 25.
+- Once concurrency control is enabled on a trigger, it cannot be turned off without deleting and re-adding that trigger.
+
+Do not enable a concurrency limit by default without understanding the workload. Use it when processing order or shared-resource protection requires it.
+
+### Shared resources are not isolated
+
+Separate flow runs do not isolate external resources. Concurrent executions can still conflict when they:
+- Update the same Excel workbook or table.
+- Modify the same business record.
+- Create files with the same destination name.
+- Consume the same connector, API or model capacity.
+- Read and update shared state without coordination.
+
+For Excel specifically, Microsoft advises against concurrent write requests to the same workbook. Serialize writes to a shared workbook or use a controlled writer/queue pattern. Independent extraction or analysis can still run in parallel before the write stage.
+
+### Practical framework rule
+
+- Reuse the same processing flow concurrently when each run has independent input and output.
+- Allow parallel processing for independent retrieval, extraction and analysis tasks where connector capacity permits.
+- Coordinate or serialize writes when several runs target the same workbook or record.
+- Use stable keys, idempotency and correlation identifiers to prevent duplicate or conflicting updates.
+- Apply concurrency control to the narrowest flow or trigger that protects the shared resource, rather than unnecessarily slowing unrelated processing.
+
+## 7. Security and reliability
 
 - Prefer Microsoft Entra authentication or another approved authentication mechanism for HTTP endpoints.
 - Do not expose unauthenticated endpoints for sensitive business processes.
