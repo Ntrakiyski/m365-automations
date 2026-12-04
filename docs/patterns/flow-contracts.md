@@ -1,0 +1,74 @@
+# Reusable flow contracts
+
+## Purpose
+
+All reusable flows should communicate through a consistent request/response envelope. This applies whether the flow is invoked as a Power Automate child flow or through an HTTP endpoint.
+
+The envelope stays consistent while the contents of `payload` and `data` vary by capability.
+
+## Request
+
+Agreed baseline:
+
+```json
+{
+  "requestId": "unique-id",
+  "correlationId": "process-id",
+  "source": "L1.02",
+  "payload": {}
+}
+```
+
+| Field | Purpose |
+|---|---|
+| `requestId` | Unique identifier for this individual invocation. |
+| `correlationId` | Identifier shared by related flow runs in the same end-to-end process. |
+| `source` | Identifier of the calling flow or process module. |
+| `payload` | Capability-specific input data. |
+
+## Response
+
+Agreed baseline:
+
+```json
+{
+  "requestId": "unique-id",
+  "status": "success",
+  "data": {},
+  "error": null
+}
+```
+
+| Field | Purpose |
+|---|---|
+| `requestId` | Echoes the request identifier so the caller can match the response to its invocation. |
+| `status` | Outcome of the operation. |
+| `data` | Capability-specific result. |
+| `error` | Error details when the operation fails; null when there is no error. |
+
+## Contract rules
+
+- Preserve the request envelope across reusable flow boundaries.
+- Return the same `requestId` that was received.
+- Pass the same `correlationId` through related operations so the end-to-end process can be traced.
+- Keep capability-specific input under `payload`.
+- Keep capability-specific output under `data`.
+- Do not put credentials, tokens, API keys or secrets in the request or response.
+- Validate required fields and payload shape before processing.
+- Define error details consistently when the error schema is finalized.
+- Do not treat an HTTP acknowledgement as proof that asynchronous downstream work has completed.
+
+## Child flows and HTTP
+
+Use this envelope for framework-to-framework calls whether the caller uses a Power Automate child flow or an HTTP endpoint.
+
+An external webhook provider may send a provider-specific event payload. Validate and normalize that payload into the framework request envelope before passing it to reusable capabilities where practical.
+
+## Still to standardize
+
+The envelope shape is accepted. These details can be finalized as implementation begins:
+- Exact format and generation method for `requestId` and `correlationId`.
+- Allowed `status` values.
+- Standard structure and fields inside `error`.
+- Whether common metadata such as timestamps, version and environment are needed.
+- How asynchronous work reports accepted, running and completed states.
