@@ -96,7 +96,10 @@ Separate flow runs do not isolate external resources. Concurrent executions can 
 
 For Excel specifically, Microsoft advises against concurrent write requests to the same workbook. Serialize writes to a shared workbook or use a controlled writer/queue pattern. Independent extraction or analysis can still run in parallel before the write stage.
 
-### Practical framework rule
+### Practical framework recommendation
+
+Proposed default: allow parallel execution when each run has independent inputs and outputs; serialize only the stage that writes to a shared workbook or record. Confirm the concurrency settings against the real workload before enabling them.
+
 
 - Reuse the same processing flow concurrently when each run has independent input and output.
 - Allow parallel processing for independent retrieval, extraction and analysis tasks where connector capacity permits.
