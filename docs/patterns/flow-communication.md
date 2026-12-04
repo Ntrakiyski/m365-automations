@@ -1,6 +1,6 @@
 # Flow communication - Child flows, HTTP and webhooks
 
-Independent flows need a defined way to communicate. The framework should support both direct flow calls and event-driven HTTP communication.
+Independent flows need a defined way to communicate. The framework should support both direct flow calls and event-driven HTTP communication. Reusable flow calls should use the common request/response envelope in [Reusable flow contracts](flow-contracts.md).
 
 ## 1. Child flows
 
@@ -48,7 +48,7 @@ Flow B - When an HTTP request is received
 Validate -> Process -> Respond or continue
 ```
 
-Use a documented payload contract. Include identifiers needed for correlation, duplicate detection and traceability.
+Use the common request envelope where the caller is another framework flow. External webhook providers may require a provider-specific event shape; normalize that event into the framework envelope before passing it to reusable capabilities where practical. Include identifiers needed for correlation, duplicate detection and traceability.
 
 ## 4. External webhooks
 
