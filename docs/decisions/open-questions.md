@@ -7,6 +7,7 @@ This file separates current design direction from items that still require confi
 | Topic | Current direction |
 |---|---|
 | Platform | Microsoft 365 and Power Automate, with approved AI and HTTP integrations where needed. |
+| Flow organization | Power Platform Solutions are the standard container. Flow 1 is already inside a Solution. |
 | Architecture | Four logical layers: triggers, reusable capabilities, process modules and complete use cases. |
 | Email intake | Centralize initial email intake through the requested `jarvis.agent` shared mailbox. |
 | Outbound email | Use `jarvis.agent` as the initial central sending mailbox. |
@@ -24,6 +25,7 @@ This file separates current design direction from items that still require confi
 
 ### Architecture and orchestration
 
+- Use Power Platform Solutions as the standard container for new framework flows. This is decided; Flow 1 is already inside a Solution.
 - Which flows should be direct child flows and which should be independently triggered?
 - What common input/output envelope should reusable flows use?
 - What identifiers should be included for correlation and idempotency?
