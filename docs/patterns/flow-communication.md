@@ -83,7 +83,7 @@ Microsoft documents these trigger concurrency settings:
 - When enabled, the degree of parallelism can be set from 1 to 100; the default is 25.
 - Once concurrency control is enabled on a trigger, it cannot be turned off without deleting and re-adding that trigger.
 
-Do not enable a concurrency limit by default without understanding the workload. Use it when processing order or shared-resource protection requires it.
+Framework standard: parallel execution by default for independent work. Use concurrency control or a serialized writer only where processing order or shared-resource protection requires it.
 
 ### Shared resources are not isolated
 
@@ -96,14 +96,12 @@ Separate flow runs do not isolate external resources. Concurrent executions can 
 
 For Excel specifically, Microsoft advises against concurrent write requests to the same workbook. Serialize writes to a shared workbook or use a controlled writer/queue pattern. Independent extraction or analysis can still run in parallel before the write stage.
 
-### Practical framework recommendation
+### Framework standard
 
-Proposed default: allow parallel execution when each run has independent inputs and outputs; serialize only the stage that writes to a shared workbook or record. Confirm the concurrency settings against the real workload before enabling them.
-
-
-- Reuse the same processing flow concurrently when each run has independent input and output.
+- Reuse the same processing flow concurrently when each run has independent input and output; do not create copies just to support more callers.
 - Allow parallel processing for independent retrieval, extraction and analysis tasks where connector capacity permits.
-- Coordinate or serialize writes when several runs target the same workbook or record.
+- Serialize writes to a shared Excel workbook.
+- Coordinate writes to other shared records or resources when concurrent updates could conflict.
 - Use stable keys, idempotency and correlation identifiers to prevent duplicate or conflicting updates.
 - Apply concurrency control to the narrowest flow or trigger that protects the shared resource, rather than unnecessarily slowing unrelated processing.
 
