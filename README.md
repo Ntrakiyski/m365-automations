@@ -48,6 +48,7 @@ This is the current working architecture. It can evolve as implementation constr
 - [Decision 002 - Common request/response contract](docs/decisions/002-common-flow-contract.md)
 - [Decision 003 - Flow communication and concurrent execution](docs/decisions/003-flow-communication-and-concurrency.md)
 - [Decision 004 - Connection ownership and authentication](docs/decisions/004-connection-ownership.md)
+- [Decision 005 - Three-level configuration](docs/decisions/005-configuration-standard.md)
 - [Open decisions and questions](docs/decisions/open-questions.md)
 
 ## Current status
