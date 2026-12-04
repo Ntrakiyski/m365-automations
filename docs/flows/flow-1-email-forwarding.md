@@ -4,7 +4,7 @@
 
 Flow 1 forwards matching emails from a person's personal Outlook Inbox to a configured central mailbox, including attachments.
 
-It is the first implemented reusable template and is intended for cases where email initially arrives in an employee's personal mailbox and the central process needs a copy.
+It is the first implemented reusable template and is intended for cases where email initially arrives in an employee's personal mailbox and the central process needs a copy. Flow 1 currently lives outside a Power Platform Solution. New framework flows will use Solutions as the standard; whether this existing flow should be migrated is undecided.
 
 ## Architecture
 
