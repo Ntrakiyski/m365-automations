@@ -21,11 +21,14 @@ This file separates current design direction from items that still require confi
 | Communication | Support both child flows and HTTP/webhook communication. |
 | Data integrity | Stable keys, duplicate detection, safe retries, processing history and human clarification. |
 
+## Resolved decisions
+
+- [Decision 001 - Power Platform Solutions as the standard](001-power-platform-solutions.md): accepted. Flow 1 is already inside a Solution, and new framework flows should follow this standard.
+
 ## Questions to resolve
 
 ### Architecture and orchestration
 
-- Use Power Platform Solutions as the standard container for new framework flows. This is decided; Flow 1 is already inside a Solution.
 - Which flows should be direct child flows and which should be independently triggered?
 - What common input/output envelope should reusable flows use?
 - What identifiers should be included for correlation and idempotency?
