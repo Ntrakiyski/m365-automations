@@ -58,6 +58,12 @@ Agreed baseline:
 - Define error details consistently when the error schema is finalized.
 - Do not treat an HTTP acknowledgement as proof that asynchronous downstream work has completed.
 
+## Concurrent execution
+
+A reusable cloud flow can be invoked by multiple callers at the same time. Each invocation creates a separate flow run with its own inputs and action context. The same flow definition can therefore serve multiple parent flows; do not copy it just to support multiple callers.
+
+Concurrency is subject to trigger settings, platform limits, licensing and connector/service throttling. Separate runs do not isolate shared resources. In particular, avoid concurrent write operations against the same Excel workbook; use a serialized writer or queue pattern when several processes must update one workbook.
+
 ## Child flows and HTTP
 
 Use this envelope for framework-to-framework calls whether the caller uses a Power Automate child flow or an HTTP endpoint.
