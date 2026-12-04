@@ -46,6 +46,7 @@ This is the current working architecture. It can evolve as implementation constr
 - [Flow 1 - Personal email forwarding](docs/flows/flow-1-email-forwarding.md)
 - [Decision 001 - Power Platform Solutions](docs/decisions/001-power-platform-solutions.md)
 - [Decision 002 - Common request/response contract](docs/decisions/002-common-flow-contract.md)
+- [Decision 003 - Flow communication and concurrent execution](docs/decisions/003-flow-communication-and-concurrency.md)
 - [Open decisions and questions](docs/decisions/open-questions.md)
 
 ## Current status
