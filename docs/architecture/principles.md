@@ -155,3 +155,9 @@ Do not grant access to every mailbox, folder, workbook or dataset simply because
 The capability inventory is a catalogue of responsibilities, not a requirement to create a separate flow for every line immediately.
 
 Create a standalone reusable flow when it has a clear contract and genuine reuse. Keep small one-off steps inside a process module when extracting them would add unnecessary complexity.
+
+## 18. Reuse concurrently, coordinate shared writes
+
+A reusable cloud flow can serve multiple callers at the same time. Each invocation runs independently with its own inputs and action context; do not create copies merely to support concurrent use.
+
+Separate runs can still contend for shared resources. Coordinate writes to shared Excel workbooks and records, and respect connector/API throttling. Prefer parallel processing for independent work and serialize only the shared write stage when necessary.
