@@ -43,6 +43,7 @@ This is the current working architecture. It can evolve as implementation constr
 - [Configuration and connections](docs/patterns/configuration-and-connections.md)
 - [Cloud files, SharePoint, OneDrive and Excel](docs/patterns/cloud-files-and-connectors.md)
 - [Flow 1 - Personal email forwarding](docs/flows/flow-1-email-forwarding.md)
+- [Decision 001 - Power Platform Solutions](docs/decisions/001-power-platform-solutions.md)
 - [Open decisions and questions](docs/decisions/open-questions.md)
 
 ## Current status
