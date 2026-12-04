@@ -14,7 +14,7 @@ This file separates current design direction from items that still require confi
 | Outbound email | Use `jarvis.agent` as the initial central sending mailbox. |
 | Future mailboxes | Add additional shared mailboxes when business domains or access boundaries require them. |
 | Flow copies | Avoid employee-specific copies; use copies only where individual authentication is unavoidable and behaviour is highly stable. |
-| Configuration | Put an editable, validated JSON configuration near the beginning of each reusable flow. |
+| Configuration | Three levels: Solution environment variables, editable flow configuration JSON, and per-execution runtime parameters in the request payload. |
 | Authentication | The framework maintainer authenticates central flows with their employee account by default. Employee-specific connections are exceptional. Keep authentication in connections, not JSON. BOT account and shared mailbox roles remain pending. |
 | AI | Keep the processing capability provider-independent: approved Microsoft AI, LiteLLM endpoint or VM-hosted agent. |
 | Files | Cloud-first. Retrieve and process source files; do not edit source files in place. |
@@ -30,6 +30,8 @@ This file separates current design direction from items that still require confi
 - [Decision 003 - Flow communication and concurrent execution](003-flow-communication-and-concurrency.md): accepted. Support child flows and HTTP/webhooks; parallel execution is the default for independent work, and writes to shared Excel workbooks are serialized.
 
 - [Decision 004 - Connection ownership and authentication](004-connection-ownership.md): accepted. Central authentication by the framework maintainer; exceptional employee-owned/co-owned flows with explicit employee connections; future BOT account role pending.
+
+- [Decision 005 - Three-level configuration](005-configuration-standard.md): accepted. Global environment variables, flow configuration JSON and runtime parameters.
 
 ## Questions to resolve
 
