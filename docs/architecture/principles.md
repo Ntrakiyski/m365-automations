@@ -61,6 +61,8 @@ The architecture may introduce additional shared mailboxes later, for example wh
 
 ## 7. Configuration over duplication
 
+Use three levels: shared environment-specific settings in Solution environment variables, flow-specific defaults in the editable configuration JSON, and per-execution runtime parameters in the request payload. Runtime parameters do not modify persistent configuration or bypass resource permissions. See [Decision 005](../decisions/005-configuration-standard.md).
+
 Every reusable flow should begin with a clearly identifiable configuration section, preferably a JSON object in a Compose action similar to Flow 1.
 
 Use configuration for flow-specific values such as:
