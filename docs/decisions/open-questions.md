@@ -37,6 +37,7 @@ This file separates current design direction from items that still require confi
 - What identifiers should be included for correlation and idempotency?
 - How should a process module report completion, failure or a pending human response?
 - Which reusable capabilities genuinely deserve separate flows versus remaining actions inside a module?
+- Confirm the concurrency operating policy: parallel execution for independent work, with shared Excel/workbook writes serialized.
 
 ### Central mailbox
 
