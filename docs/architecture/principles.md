@@ -82,6 +82,8 @@ The flow's JSON describes what the flow should do. It does not replace the authe
 
 Do not assume that access to a flow automatically grants access to the mailbox, SharePoint site, OneDrive, workbook or other resource used by that flow.
 
+The framework maintainer authenticates centrally maintained flows with their employee account by default. Employee-specific connections and shared flows with employee co-ownership are exceptional, used only when the central identity cannot appropriately access the required resource. A dedicated BOT account and shared mailbox have been requested; their exact roles and permissions remain to be evaluated after approval. See [Decision 004](../decisions/004-connection-ownership.md).
+
 ## 9. Cloud-first processing
 
 All intended workflow inputs, processing and outputs are in Microsoft cloud services or approved cloud-hosted services.
