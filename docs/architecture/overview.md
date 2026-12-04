@@ -91,6 +91,14 @@ Each reusable flow should document:
 - Retry, duplicate and error behaviour.
 - Logging and correlation information.
 
+## Power Platform Solution foundation
+
+Power Platform Solutions are the standard container for this framework's flows. Flow 1 is already inside a Solution, and new framework flows should follow that organization unless a documented constraint requires otherwise.
+
+Use solution-aware flows and connection references where appropriate. Use environment variables for environment-specific configuration such as endpoint URLs or resource identifiers when that is suitable. Keep credentials and secrets in approved secure connection or secret-management mechanisms, not ordinary configuration JSON.
+
+Solutions provide the organizational foundation for reusable child flows and future movement between environments. They do not remove the need to plan connection ownership, permissions, licensing and deployment configuration.
+
 ## Parent and child flows
 
 A parent flow coordinates a business process or process module. A child flow performs a reusable operation and returns a result when direct request/response behaviour is needed.
