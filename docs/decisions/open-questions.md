@@ -19,19 +19,21 @@ This file separates current design direction from items that still require confi
 | AI | Keep the processing capability provider-independent: approved Microsoft AI, LiteLLM endpoint or VM-hosted agent. |
 | Files | Cloud-first. Retrieve and process source files; do not edit source files in place. |
 | Outputs | Create or update designated output files and registers as required. |
-| Communication | Support both child flows and HTTP/webhook communication. |
+| Communication | Support both child flows and HTTP/webhook communication. Use child flows for direct request/response; use HTTP/webhooks for independent event-driven invocation. |
+| Concurrent execution | Reusable cloud flows can have multiple independent runs. Coordinate writes to shared resources, especially Excel workbooks. |
 | Data integrity | Stable keys, duplicate detection, safe retries, processing history and human clarification. |
 
 ## Resolved decisions
 
 - [Decision 001 - Power Platform Solutions as the standard](001-power-platform-solutions.md): accepted for new framework flows. Flow 1 currently lives outside a Solution; migration has not been decided.
 - [Decision 002 - Common request/response contract](002-common-flow-contract.md): accepted. Reusable flow calls use the shared request/response envelope.
+- [Decision 003 - Flow communication and concurrent execution](003-flow-communication-and-concurrency.md): accepted. Support child flows and HTTP/webhooks; allow concurrent runs where inputs and outputs are independent, and coordinate shared writes.
 
 ## Questions to resolve
 
 ### Architecture and orchestration
 
-- Which flows should be direct child flows and which should be independently triggered?
+- For each specific capability, should it be a synchronous child flow or an independently triggered HTTP/event flow?
 - What identifiers should be included for correlation and idempotency?
 - How should a process module report completion, failure or a pending human response?
 - Which reusable capabilities genuinely deserve separate flows versus remaining actions inside a module?
