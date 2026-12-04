@@ -1,5 +1,24 @@
 # Configuration and connections
 
+## Three-level configuration standard
+
+| Level | Location | Responsibility |
+|---|---|---|
+| Global configuration | Power Platform Solution environment variables | Shared, environment-specific settings such as the central mailbox address, an approved LiteLLM endpoint or a shared SharePoint location. |
+| Flow configuration | `Configuration EDIT HERE` JSON near the beginning of each reusable flow | Flow-specific behaviour, defaults, filters and validation settings. |
+| Runtime parameters | `payload` in the common request envelope | Inputs supplied by the caller for an individual execution, such as a workbook identifier and the worksheets to read. |
+
+Runtime parameters are not persistent configuration and do not modify the flow definition. Each invocation has its own inputs. The same Excel reader can receive different workbook identifiers from multiple callers concurrently.
+
+Illustrative example:
+- Global: shared SharePoint site URL.
+- Flow: `includeHeaders` and `skipEmptyRows` defaults.
+- Runtime: the authorized workbook identifier and worksheet names for the current request.
+
+Keep shared environment values centralized. Keep flow defaults local to the reusable flow. Keep per-request inputs in the runtime payload. Validate all runtime parameters against the capability's allowed resource scope and schema. Runtime parameters must not bypass access restrictions, secure connections or fixed safety controls. Credentials remain in approved secure mechanisms, not these JSON values.
+
+The exact variable names, environment values and permitted runtime overrides will be defined for each capability during implementation. Do not invent production endpoints or credentials.
+
 ## Configuration JSON at the beginning of each reusable flow
 
 Every reusable flow should have a clearly identifiable configuration section near the beginning, following the pattern established by Flow 1.
