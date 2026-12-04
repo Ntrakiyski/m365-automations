@@ -1,6 +1,6 @@
 # Decision 003 - Flow communication and concurrent execution
 
-- Status: Accepted
+- Status: Communication patterns accepted; concurrency operating policy proposed
 - Date: 2026-12-05
 - Scope: Reusable flow invocation in the M365 Automations framework
 
@@ -38,6 +38,10 @@ For Excel:
 - Independent retrieval, extraction and analysis may run in parallel before the shared write stage, subject to service capacity.
 
 Apply concurrency control or serialization at the narrowest point that protects the shared resource, rather than slowing down unrelated processing.
+
+## Proposed concurrency operating policy
+
+For the framework, the recommended default is to allow parallel execution when each run has independent inputs and outputs, and to serialize only the stage that writes to a shared workbook or record. This operating policy still needs confirmation against the first real workloads.
 
 ## Consequences
 
