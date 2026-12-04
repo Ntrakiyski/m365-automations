@@ -27,7 +27,7 @@ This file separates current design direction from items that still require confi
 
 - [Decision 001 - Power Platform Solutions as the standard](001-power-platform-solutions.md): accepted for new framework flows. Flow 1 currently lives outside a Solution; migration has not been decided.
 - [Decision 002 - Common request/response contract](002-common-flow-contract.md): accepted. Reusable flow calls use the shared request/response envelope.
-- [Decision 003 - Flow communication and concurrent execution](003-flow-communication-and-concurrency.md): accepted. Support child flows and HTTP/webhooks; allow concurrent runs where inputs and outputs are independent, and coordinate shared writes.
+- [Decision 003 - Flow communication and concurrent execution](003-flow-communication-and-concurrency.md): accepted. Support child flows and HTTP/webhooks; parallel execution is the default for independent work, and writes to shared Excel workbooks are serialized.
 
 ## Questions to resolve
 
@@ -37,7 +37,6 @@ This file separates current design direction from items that still require confi
 - What identifiers should be included for correlation and idempotency?
 - How should a process module report completion, failure or a pending human response?
 - Which reusable capabilities genuinely deserve separate flows versus remaining actions inside a module?
-- Confirm the concurrency operating policy: parallel execution for independent work, with shared Excel/workbook writes serialized.
 
 ### Central mailbox
 
@@ -60,7 +59,7 @@ This file separates current design direction from items that still require confi
 
 - Which workbooks use structured tables?
 - How should multiple worksheets and arbitrary ranges be read?
-- How will concurrent writes be coordinated?
+- What specific writer/queue mechanism will be used when multiple processes need to update the same workbook?
 - When should a SharePoint list be considered instead of Excel?
 - Which output workbooks are explicitly allowed to be updated?
 
