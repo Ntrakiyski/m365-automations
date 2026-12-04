@@ -91,9 +91,11 @@ Each reusable flow should document:
 - Retry, duplicate and error behaviour.
 - Logging and correlation information.
 
+Reusable flows should follow the common request/response contract documented in [Reusable flow contracts](../patterns/flow-contracts.md), adapting the payload to the capability while preserving the shared envelope.
+
 ## Power Platform Solution foundation
 
-Power Platform Solutions are the standard container for this framework's flows. Flow 1 is already inside a Solution, and new framework flows should follow that organization unless a documented constraint requires otherwise.
+Power Platform Solutions are the standard container for new framework flows. Flow 1 currently lives outside a Solution and predates this decision; it is not evidence that the Solution approach has already been implemented. Whether to migrate Flow 1 is a separate decision.
 
 Use solution-aware flows and connection references where appropriate. Use environment variables for environment-specific configuration such as endpoint URLs or resource identifiers when that is suitable. Keep credentials and secrets in approved secure connection or secret-management mechanisms, not ordinary configuration JSON.
 
