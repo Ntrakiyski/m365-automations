@@ -40,16 +40,18 @@ This is the current working architecture. It can evolve as implementation constr
 - [Layer 3 - Process modules](docs/layers/layer-3-process-modules.md)
 - [Layer 4 - Complete use cases](docs/layers/layer-4-use-cases.md)
 - [Flow communication: child flows and HTTP](docs/patterns/flow-communication.md)
+- [Reusable flow contracts](docs/patterns/flow-contracts.md)
 - [Configuration and connections](docs/patterns/configuration-and-connections.md)
 - [Cloud files, SharePoint, OneDrive and Excel](docs/patterns/cloud-files-and-connectors.md)
 - [Flow 1 - Personal email forwarding](docs/flows/flow-1-email-forwarding.md)
 - [Decision 001 - Power Platform Solutions](docs/decisions/001-power-platform-solutions.md)
+- [Decision 002 - Common request/response contract](docs/decisions/002-common-flow-contract.md)
 - [Open decisions and questions](docs/decisions/open-questions.md)
 
 ## Current status
 
-- Flow 1, personal email forwarding, is implemented and working as the first reusable template inside a Power Platform Solution.
-- Power Platform Solutions are the standard container for this framework's flows. Flow 1 confirms the existing setup.
+- Flow 1, personal email forwarding, is implemented and working as the first reusable template. It currently lives outside a Power Platform Solution.
+- Power Platform Solutions are the chosen standard for new framework flows. Flow 1 predates this decision; whether to migrate it has not been decided.
 - A central shared mailbox named `jarvis.agent` has been requested as the initial email intake and outbound communication point. Its provisioning and final configuration are pending.
 - The other layers and modules are architectural candidates, not a claim that those flows have already been implemented.
 - AI execution options (Microsoft Copilot/AI capabilities, LiteLLM-hosted models and a VM-hosted agent) depend on licensing, permissions, endpoint design and data-handling approval.
