@@ -7,7 +7,8 @@ This file separates current design direction from items that still require confi
 | Topic | Current direction |
 |---|---|
 | Platform | Microsoft 365 and Power Automate, with approved AI and HTTP integrations where needed. |
-| Flow organization | Power Platform Solutions are the standard container. Flow 1 is already inside a Solution. |
+| Flow organization | Power Platform Solutions are the standard for new framework flows. Flow 1 currently lives outside a Solution and predates this decision. |
+| Flow communication contract | Common request/response envelope is accepted; see Decision 002. |
 | Architecture | Four logical layers: triggers, reusable capabilities, process modules and complete use cases. |
 | Email intake | Centralize initial email intake through the requested `jarvis.agent` shared mailbox. |
 | Outbound email | Use `jarvis.agent` as the initial central sending mailbox. |
@@ -23,14 +24,14 @@ This file separates current design direction from items that still require confi
 
 ## Resolved decisions
 
-- [Decision 001 - Power Platform Solutions as the standard](001-power-platform-solutions.md): accepted. Flow 1 is already inside a Solution, and new framework flows should follow this standard.
+- [Decision 001 - Power Platform Solutions as the standard](001-power-platform-solutions.md): accepted for new framework flows. Flow 1 currently lives outside a Solution; migration has not been decided.
+- [Decision 002 - Common request/response contract](002-common-flow-contract.md): accepted. Reusable flow calls use the shared request/response envelope.
 
 ## Questions to resolve
 
 ### Architecture and orchestration
 
 - Which flows should be direct child flows and which should be independently triggered?
-- What common input/output envelope should reusable flows use?
 - What identifiers should be included for correlation and idempotency?
 - How should a process module report completion, failure or a pending human response?
 - Which reusable capabilities genuinely deserve separate flows versus remaining actions inside a module?
