@@ -29,3 +29,10 @@ Keep credentials in secure connections or approved secret-management mechanisms.
 The exact environment variable names, production values, capability-specific JSON schemas and permitted overrides remain to be defined and tested during implementation.
 
 See [Configuration and connections](../patterns/configuration-and-connections.md) and [Reusable flow contracts](../patterns/flow-contracts.md).
+
+## References
+
+- [Use environment variables in solution cloud flows](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/environmentvariables-power-automate) — Environment variable usage and refresh limitations; direct value changes may require saving or toggling affected flows.
+- [Data operations in Power Automate](https://learn.microsoft.com/en-us/power-automate/data-operations) — Compose configuration and Parse JSON validation.
+- [Create child flows](https://learn.microsoft.com/en-us/power-automate/create-child-flows) — Pass runtime parameters and return outputs.
+- [Connection references](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-connection-reference) — Separate connection identity from configuration.
