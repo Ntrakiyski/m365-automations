@@ -53,6 +53,7 @@ This is the current working architecture. It can evolve as implementation constr
 - [Decision 007 - Tracking-only job queue MVP](docs/decisions/007-tracking-only-job-queue-mvp.md)
 - [Decision 008 - Business-facing jobs and Power Automate run links](docs/decisions/008-business-jobs-and-run-links.md)
 - [Decision 009 - Business request job creation and grouping](docs/decisions/009-business-request-job-grouping.md)
+- [Decision 010 - Follow-up matching without cross-use-case job links](docs/decisions/010-follow-up-matching.md)
 - [Open decisions and questions](docs/decisions/open-questions.md)
 
 ## Current status
@@ -62,6 +63,7 @@ This is the current working architecture. It can evolve as implementation constr
 - Reusable flows support concurrent runs: parallel by default for independent work, with writes to shared Excel workbooks serialized.
 - The initial SharePoint job queue is tracking-only: parent flows control execution; no separate dispatcher or automatic retry engine in the MVP.
 - Each new inbound business request/work item creates a business-facing job row. Follow-up emails belonging to that same request update the existing row; meaningful L1/L2 executions are visible as linked JOB_EVENTS.
+- No global job-to-job relationship system in the MVP. Each use case keeps its own cloud Excel register; RR and OPI identifiers are used to look up and associate business records.
 - A central shared mailbox named `jarvis.agent` has been requested as the initial email intake and outbound communication point. Its provisioning and final configuration are pending.
 - The framework maintainer's employee account is the initial authentication identity for centrally maintained flows. A BOT account has also been requested; its production role is not yet decided.
 - The other layers and modules are architectural candidates, not a claim that those flows have already been implemented.
