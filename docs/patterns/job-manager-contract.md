@@ -29,8 +29,9 @@ The MVP exposes a single child flow with an `operation` in the request payload.
 | `get` | Retrieve one job by JobId. |
 | `complete` | Set status to Completed, set FinishedAt and outcome summary, and append JobCompleted. |
 | `fail` | Set status to Failed, set FinishedAt and sanitized error summary, and append JobFailed. |
+| `retry` | Optional explicit parent-initiated retry of a Failed job. Set status to Running, increment AttemptCount and append RetryStarted. This is not automatic scheduling. |
 
-No `dispatch`, `schedule`, `claim`, `lease` or automatic `retry` operation exists in the MVP. A parent flow may explicitly start a new attempt and record it; the Job Manager does not run the work.
+No `dispatch`, `schedule`, `claim` or `lease` operation exists in the MVP. A parent flow may explicitly initiate a new attempt and record it; there is no automatic retry scheduler and the Job Manager does not run the work.
 
 ## Common request envelope
 
@@ -58,7 +59,7 @@ No `dispatch`, `schedule`, `claim`, `lease` or automatic `retry` operation exist
 }
 ```
 
-For `create`, the Job Manager generates a unique `jobId`. The response returns it. The caller then uses that JobId as the `correlationId` for subsequent operations and passes it in `payload.jobId`.
+For `create`, the Job Manager generates a unique `jobId` and returns it. The caller uses that JobId in `payload.jobId` for subsequent operations. The caller keeps the end-to-end `correlationId` stable across the business process; do not replace it with a new value for each child-flow call.
 
 For subsequent operations, the common request envelope remains the same. Capability-specific fields belong inside `payload`.
 
@@ -166,6 +167,14 @@ Optional:
 - `finishedAt`
 
 Sets status to Failed and appends JobFailed. Do not store full email bodies, document content, credentials or tokens in error details.
+
+### retry
+
+Required:
+- `jobId`
+- `reason`
+
+Only a parent flow may explicitly call this operation when it is initiating a new attempt. It sets status to Running, increments AttemptCount and appends RetryStarted. It does not schedule or execute a retry. Preserve the previous failure in JOB_EVENTS.
 
 ## Response
 
