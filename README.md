@@ -50,6 +50,7 @@ This is the current working architecture. It can evolve as implementation constr
 - [Decision 004 - Connection ownership and authentication](docs/decisions/004-connection-ownership.md)
 - [Decision 005 - Three-level configuration](docs/decisions/005-configuration-standard.md)
 - [Decision 006 - SharePoint job queue and audit](docs/decisions/006-job-queue-and-audit.md)
+- [Decision 007 - Tracking-only job queue MVP](docs/decisions/007-tracking-only-job-queue-mvp.md)
 - [Open decisions and questions](docs/decisions/open-questions.md)
 
 ## Current status
@@ -57,6 +58,7 @@ This is the current working architecture. It can evolve as implementation constr
 - Flow 1, personal email forwarding, is implemented and working as the first reusable template. It currently lives outside a Power Platform Solution.
 - Power Platform Solutions are the chosen standard for new framework flows. Flow 1 predates this decision; whether to migrate it has not been decided.
 - Reusable flows support concurrent runs: parallel by default for independent work, with writes to shared Excel workbooks serialized.
+- The initial SharePoint job queue is tracking-only: parent flows control execution; no separate dispatcher or automatic retry engine in the MVP.
 - A central shared mailbox named `jarvis.agent` has been requested as the initial email intake and outbound communication point. Its provisioning and final configuration are pending.
 - The framework maintainer's employee account is the initial authentication identity for centrally maintained flows. A BOT account has also been requested; its production role is not yet decided.
 - The other layers and modules are architectural candidates, not a claim that those flows have already been implemented.
