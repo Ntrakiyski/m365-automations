@@ -11,7 +11,10 @@ Before making changes, read:
 - Treat `rules.md` and accepted decisions as authoritative.
 - Do not expand scope or add infrastructure because it might be useful later.
 - Distinguish accepted decisions, proposed designs and unresolved implementation details.
-- Inspect the connected Power Platform environment and available connector actions before assuming a trigger, action, expression, permission or capability exists.
+- Start with Phase 0 of `docs/implementation/build-plan.md`: assess the installed CLI and existing skills, their supported Power Automate operations, and their limitations. Report evidenced capabilities and unknowns before building.
+- Do not audit or enumerate broad Microsoft 365 access, unrelated SharePoint sites, files, mailboxes or employee resources. Verify specific permissions and connector capabilities only when needed for an approved implementation operation.
+- The maintainer will provide a dedicated SharePoint site for the two operational lists and use-case folders. Do not independently discover or select a different site, provision resources, or move existing workbooks during Phase 0.
+- Ask before modifying existing flows or creating test resources to validate a CLI capability. Do not store tenant-specific URLs, credentials or business data in the public repository.
 - Prefer standard Power Automate/Microsoft 365 connectors. Do not introduce direct Graph calls unless the documented requirement cannot be met with standard connectors and the user approves the permissions.
 - Build new framework flows in a Power Platform Solution. Flow 1 is an existing flow outside a Solution; do not misrepresent or migrate it without approval.
 - Keep the three-level configuration model: Solution environment variables, per-flow `Configuration EDIT HERE` JSON, and per-run request `payload`.
