@@ -30,3 +30,10 @@ The framework is intended to contain independently maintained reusable trigger f
 - Reusable child-flow patterns can be developed within the Solution where Power Automate requirements are met.
 - Future deployment between environments should use solution-aware practices.
 - Exceptions must be documented rather than introduced informally.
+
+## References
+
+- [Solution-aware flows overview](https://learn.microsoft.com/en-us/power-automate/overview-solution-flows) — Solution prerequisites and lifecycle.
+- [Create or add a cloud flow in a solution](https://learn.microsoft.com/en-us/power-automate/create-flow-solution) — Create new flows and evaluate adding existing Flow 1.
+- [Connection references](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-connection-reference) — Solution connection management.
+- [Create child flows](https://learn.microsoft.com/en-us/power-automate/create-child-flows) — Parent/child requirements.
