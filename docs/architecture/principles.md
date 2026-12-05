@@ -131,6 +131,8 @@ Do not make direct Microsoft Graph integration a default dependency. Consider Gr
 
 ## 14. Traceability
 
+Use two central SharePoint Lists: JOB_QUEUE for current job state and JOB_EVENTS for append-only application audit history. Start with a lightweight implementation and expand as needed. A reusable Layer 2 Job Manager is the proposed common interface. See [Decision 006](../decisions/006-job-queue-and-audit.md).
+
 Record enough information to understand:
 - What triggered the process.
 - Which source items were used.
