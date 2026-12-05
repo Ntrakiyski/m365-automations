@@ -1,6 +1,6 @@
 # Decision 006 - SharePoint job queue and audit
 
-- Status: Accepted (two-list architecture and tracking-only MVP); Job Manager implementation details to be finalized
+- Status: Accepted (two-list architecture and tracking-only MVP); operation contract documented in [Job Manager contract](../patterns/job-manager-contract.md)
 - Date: 2026-12-05
 
 ## Accepted architecture
@@ -17,7 +17,7 @@ Keep the first implementation lightweight and expand as actual workloads require
 
 ## Tracking-only MVP: reusable Layer 2 Job Manager
 
-Centralize queue and audit mutations in one solution-aware child flow, using the existing request/response contract and standard SharePoint connector. Other flows call the Job Manager instead of independently writing to these lists. Reuse its configured connection. Use a runtime operation parameter to select create, start, complete, fail, get or log. A manual retry may be represented as a new attempt or a return to Pending when a parent explicitly starts it again; there is no automatic retry engine in this MVP.
+Centralize queue and audit mutations in one solution-aware child flow, using the existing request/response contract and standard SharePoint connector. Other flows call the Job Manager instead of independently writing to these lists. Reuse its configured connection. The operation names and payloads are defined in the [Job Manager contract](../patterns/job-manager-contract.md). A parent may explicitly initiate a new attempt; there is no automatic retry engine in this MVP.
 
 The parent flow remains responsible for executing the business work. The Job Manager only records and returns job state; it does not dispatch, schedule, claim or execute pending jobs.
 
@@ -34,9 +34,7 @@ Example request:
 }
 ```
 
-Candidate JOB_QUEUE fields: JobId (unique indexed text), CorrelationId, TargetFlow, Status, Priority, SourceReference, CreatedAt, StartedAt, FinishedAt, AttemptCount, NextRunAt, ErrorSummary. Keep payloads and sensitive content out of the audit lists; use approved references rather than storing document contents, credentials or email bodies.
-
-Candidate JOB_EVENTS fields: EventId (unique indexed text), JobId (indexed text), RequestId, EventType, Layer (L1/L2/L3), FlowCode, FlowName, EnvironmentId, FlowId, FlowRunId, FlowRunUrl (hyperlink), StartedAt, FinishedAt, Status, ErrorSummary, SanitizedDetails. Keep one event per meaningful flow execution or business-process milestone, not every internal Power Automate action.
+Initial list fields and operation payloads are defined in the [Job Manager contract](../patterns/job-manager-contract.md). Keep payloads and sensitive content out of the audit lists; use approved references rather than storing document contents, credentials or email bodies. Record one event per meaningful flow execution or business-process milestone, not every internal Power Automate action.
 
 The JOB_QUEUE item should provide a business-friendly title, use-case/process type, business reference(s), source conversation/file reference, overall status, current stage, start/finish times and an owner or team where appropriate. Its detail experience should expose the related JOB_EVENTS for that JobId. A simple first version can link to a filtered JOB_EVENTS view; a customized SharePoint/Power Apps form can present the timeline inline later.
 
@@ -44,7 +42,7 @@ Each state change should append a corresponding audit event. Append-only is an a
 
 For initial operation, use existing parent flows to create, start and complete jobs via the manager. Pending jobs are only executed when an explicit caller starts them. There is no separate scheduled dispatcher, worker pool or automatic retry engine in the MVP. These can be introduced later without changing the purpose of the two lists.
 
-If multiple workers may claim the same job, require a conditional state transition or single serialized claimant before work begins. Do not assume a read followed by Update item is atomic. SharePoint REST supports ETag/If-Match for conditional updates; verify in the target environment if needed. Keep independent processing parallel and protect conflicting shared writes.
+If a dispatcher or multiple workers are introduced in a future phase, require a conditional state transition or single serialized claimant before work begins. Do not assume a read followed by Update item is atomic. SharePoint REST supports ETag/If-Match for conditional updates; verify in the target environment if needed. This is not part of the tracking-only MVP.
 
 ## Implementation constraints and outstanding decisions
 
