@@ -59,7 +59,7 @@ No `dispatch`, `schedule`, `claim` or `lease` operation exists in the MVP. A par
 }
 ```
 
-For `create`, the Job Manager generates a unique `jobId` and returns it. The caller uses that JobId in `payload.jobId` for subsequent operations. The caller keeps the end-to-end `correlationId` stable across the business process; do not replace it with a new value for each child-flow call. The JobId identifies the business-facing queue row; the CorrelationId connects all related flow runs for that process.
+For `create`, the Job Manager generates a unique `jobId` and returns it. The caller uses that JobId in `payload.jobId` for subsequent operations. The caller supplies and keeps the end-to-end `correlationId` stable across the business process; do not replace it with a new value for each child-flow call. The JobId identifies the business-facing queue row; the CorrelationId connects all related flow runs for that process. If `create` is retried with the same UseCaseCode + SourceItemId idempotency key, return the existing job rather than creating a duplicate.
 
 For subsequent operations, the common request envelope remains the same. Capability-specific fields belong inside `payload`.
 
@@ -95,7 +95,7 @@ Required:
 Rules:
 - Exact match only.
 - Scope by use case.
-- If exactly one result exists, return its JobId.
+- If exactly one result exists, return its JobId and the stored CorrelationId. The caller must use those returned identifiers for subsequent updates and events.
 - If no result exists, return `matchStatus: "not_found"`.
 - If multiple results exist, return `matchStatus: "ambiguous"` with safe identifiers for clarification.
 - Never use OPI alone to merge separate incoming requests into one job. OPI is a related business reference, not a request-level identity.
