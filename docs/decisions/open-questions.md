@@ -37,6 +37,7 @@ This file separates current design direction from items that still require confi
 - [Decision 007 - Tracking-only job queue MVP](007-tracking-only-job-queue-mvp.md): accepted.
 - [Decision 008 - Business-facing jobs and Power Automate run links](008-business-jobs-and-run-links.md): accepted. Main rows are business-facing; related events expose L1/L2 executions and direct run links.
 - [Decision 009 - Business request job creation and grouping](009-business-request-job-grouping.md): accepted. Each new inbound business request/work item creates a row; follow-ups for the same request update that row.
+- [Decision 010 - Follow-up matching without cross-use-case job links](010-follow-up-matching.md): accepted. Use each use case's own Excel register and exact RR/OPI identifiers; no global job-to-job links in the MVP.
 
 ## Questions to resolve
 
@@ -63,7 +64,7 @@ This file separates current design direction from items that still require confi
 - Is scheduled reconciliation required?
 - Is moving a source file from Non-Processed to Processed permitted as a lifecycle action?
 - Define the minimum Job Manager operation schemas and lifecycle.
-- Define reliable follow-up matching rules for each use case, including cross-thread emails and file resubmissions.
+- Define detailed matching rules for any use-case-specific exceptions, especially cross-thread follow-ups and ambiguous file resubmissions.
 - Verify how to construct and store direct Power Automate run-history links, and confirm team permissions to open them.
 
 ### Excel and storage
