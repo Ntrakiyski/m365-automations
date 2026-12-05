@@ -36,6 +36,7 @@ This is the current working architecture. It can evolve as implementation constr
 - [Project rules](rules.md)
 - [Copilot repository instructions](.github/copilot-instructions.md)
 - [Implementation build plan](docs/implementation/build-plan.md)
+- [Business flow requirements library](docs/flows/index.md)
 
 ## Documentation
 
@@ -50,7 +51,8 @@ This is the current working architecture. It can evolve as implementation constr
 - [Job Manager contract](docs/patterns/job-manager-contract.md)
 - [Configuration and connections](docs/patterns/configuration-and-connections.md)
 - [Cloud files, SharePoint, OneDrive and Excel](docs/patterns/cloud-files-and-connectors.md)
-- [Flow 1 - Personal email forwarding](docs/flows/flow-1-email-forwarding.md)
+- [L1 individual flow requirements](docs/flows/L1/index.md)
+- [Flow 1 - existing implementation reference](docs/flows/flow-1-email-forwarding.md)
 - [Decision 001 - Power Platform Solutions](docs/decisions/001-power-platform-solutions.md)
 - [Decision 002 - Common request/response contract](docs/decisions/002-common-flow-contract.md)
 - [Decision 003 - Flow communication and concurrent execution](docs/decisions/003-flow-communication-and-concurrency.md)

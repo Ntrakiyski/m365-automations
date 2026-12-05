@@ -17,6 +17,9 @@ It should not contain business-specific processing that belongs in reusable capa
 | L1.07 | SharePoint list event | React to creation or modification of a SharePoint list item. |
 | L1.08 | HTTP request trigger | Receive an HTTP request with a defined JSON payload and start a flow. |
 | L1.09 | External webhook subscription | Receive events from an external service that supports webhook subscriptions, using an appropriate connector or integration. |
+| L1.10 | Shared mailbox change reconciliation | Proposed conditional UC03 requirement: observe later mailbox changes where supported; may reuse scheduled/manual entry points rather than require a new physical flow. |
+
+See the [individual Layer 1 business requirements](../flows/L1/index.md) for scope, status, limits and acceptance criteria. The catalogue does not mandate ten physical flows.
 
 ## File arrival: created versus moved
 

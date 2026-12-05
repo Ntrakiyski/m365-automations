@@ -45,6 +45,10 @@ Before Phase 1, obtain the designated site and target Power Platform Solution fr
 
 ## Phase 2 - Reusable building blocks
 
+Read the [flow requirements library](../flows/index.md) and the individual requirement for the target flow before implementing. The L1 catalogue has ten requirement entries, not ten mandatory builds. L2/L3 individual requirements will be defined with the owner. The implementer determines the technical approach within those boundaries.
+
+While the shared mailbox and BOT account are pending, continue with approved SharePoint/file/manual paths using the current authorized connections. Do not invent a production mailbox or activate forwarding to a mailbox that is not provisioned.
+
 Build only the common capabilities required by the first real process:
 - Layer 1 shared mailbox intake when `jarvis.agent` is available.
 - Layer 1 SharePoint/OneDrive file intake, testing upload, copy and move behaviour in the target environment.

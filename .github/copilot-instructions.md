@@ -5,11 +5,13 @@ Before making changes, read:
 2. `/README.md` - repository map and current status.
 3. Relevant files under `docs/architecture/`, `docs/layers/`, `docs/patterns/` and `docs/decisions/`.
 4. `docs/layers/layer-4-use-cases.md` for the business requirements of UC01, UC02 and UC03.
+5. `docs/flows/index.md` and the target flow's individual `index.md` for its owner-defined business scope, limits and acceptance criteria.
 
 ## Working method
 
 - Treat `rules.md` and accepted decisions as authoritative.
 - Do not expand scope or add infrastructure because it might be useful later.
+- Treat the individual flow requirements as the business implementation boundary. Choose the technical approach yourself; do not invent additional business behavior, build every catalogue entry, or silently change its acceptance criteria. Report blockers and ask for approval if a requirement must change. Layer 2 and Layer 3 individual specifications will be defined with the owner before implementation.
 - Distinguish accepted decisions, proposed designs and unresolved implementation details.
 - Start with Phase 0 of `docs/implementation/build-plan.md`: assess the installed CLI and existing skills, their supported Power Automate operations, and their limitations. Report evidenced capabilities and unknowns before building.
 - Do not audit or enumerate broad Microsoft 365 access, unrelated SharePoint sites, files, mailboxes or employee resources. Verify specific permissions and connector capabilities only when needed for an approved implementation operation.
