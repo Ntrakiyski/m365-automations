@@ -35,6 +35,7 @@ This file separates current design direction from items that still require confi
 
 - [Decision 006 - SharePoint job queue and audit](006-job-queue-and-audit.md): two-list architecture accepted; tracking-only MVP selected. Parent flows control execution; no dispatcher or automatic retry engine initially.
 - [Decision 007 - Tracking-only job queue MVP](007-tracking-only-job-queue-mvp.md): accepted.
+- [Decision 008 - Business-facing jobs and Power Automate run links](008-business-jobs-and-run-links.md): accepted. Top-level jobs represent end-to-end business process instances; related events expose L1/L2 executions and direct run links.
 
 ## Questions to resolve
 
@@ -60,7 +61,9 @@ This file separates current design direction from items that still require confi
 - Do the chosen triggers detect moves into a watched folder?
 - Is scheduled reconciliation required?
 - Is moving a source file from Non-Processed to Processed permitted as a lifecycle action?
-- Define the minimum Job Manager operation schemas, job lifecycle and when a business process should create a job record.
+- Define the minimum Job Manager operation schemas and lifecycle.
+- Define the business grouping key for each use case.
+- Verify how to construct and store direct Power Automate run-history links, and confirm team permissions to open them.
 
 ### Excel and storage
 
