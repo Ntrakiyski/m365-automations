@@ -18,7 +18,7 @@ Assess these tools in the actual **local** GitHub Copilot app or CLI session. Us
 | Azure CLI (`az`) | Required by Power Automate plugin | Existing work-account sign-in and ability to obtain a Power Automate token without exposing token contents. |
 | Node.js | Required by plugin (18+ per current documentation) | Installed compatible runtime; use the supported version for the installed plugin. |
 | Power Platform CLI (`pac`) | High | Interactive user authentication, authorized Solution operations, connection references/environment variables where supported, solution export/import/packaging. |
-| Microsoft Dataverse plugin | Optional | Solution management gaps only; verify environment and privileges before recommending it. |
+| Microsoft Dataverse plugin | High for feasibility assessment | Solution management and potential business data foundation; verify existing identity, environment, actual license entitlement, security roles, table/record capabilities and connector rights. |
 | GitHub CLI (`gh`) and Git | Useful | Local repository operations, commits and review workflow; do not file public diagnostics containing corporate information. |
 
 Official setup commands for reference; inspect existing installation first and obtain approval before installing or changing tools. In the desktop app use Customize > Plugins or the official plugin install link instead of assuming CLI installation is required.
@@ -54,6 +54,10 @@ Report which steps Copilot can perform autonomously, which require approved test
 4. Prefer non-mutating checks and existing documentation. A documented command is not proof of successful execution. Do not enumerate unrelated sites, drives, mailboxes or employee resources. Do not create a test resource, change a live flow or run an action with external side effects without approval.
 5. Where a capability is missing, suggest the smallest approved alternative, manual step or focused validation. Do not install new tooling, request broader permissions or redesign the architecture without approval.
 6. Stop after the assessment unless the owner has separately authorized an implementation task.
+
+## Dataverse feasibility gate
+
+Follow [Decision 011](../../../docs/decisions/011-dataverse-data-layer.md). Assess whether Dataverse can become the structured data foundation while Excel remains the team interface. Use existing delegated authentication and approved tools. Distinguish authentication, license entitlement, environment authorization, connector rights and technical tool support. Verify only the intended environment and required operations; a successful sign-in or visible table is not proof of production entitlement or write permission. Identify team access and Excel synchronization constraints. Keep checks non-mutating; seek approval for a controlled test if necessary. Report findings, unknowns and a recommendation (Dataverse feasible, SharePoint/Excel baseline, or blocked pending clarification). Do not provision either storage backend in Phase 0. Obtain the owner's approval before changing the storage decision.
 
 ## Report format
 

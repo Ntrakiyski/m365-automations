@@ -19,6 +19,7 @@ This file separates current design direction from items that still require confi
 | AI | Keep the processing capability provider-independent: approved Microsoft AI, LiteLLM endpoint or VM-hosted agent. |
 | Files | Cloud-first. Retrieve and process source files; do not edit source files in place. |
 | Outputs | Create or update designated output files and registers as required. |
+| Structured data foundation | Dataverse preferred conditionally; assess licensing, permissions and tooling first. Excel remains team-facing; current SharePoint/Excel baseline remains in force until owner approval. |
 | Communication | Support both child flows and HTTP/webhook communication. Use child flows for direct request/response; use HTTP/webhooks for independent event-driven invocation. |
 | Concurrent execution | Reusable cloud flows can have multiple independent runs. Coordinate writes to shared resources, especially Excel workbooks. |
 | Data integrity | Stable keys, duplicate detection, safe retries, processing history and human clarification. |
@@ -68,6 +69,9 @@ This file separates current design direction from items that still require confi
 - Verify how to construct and store direct Power Automate run-history links, and confirm team permissions to open them.
 
 ### Excel and storage
+
+- [Decision 011](011-dataverse-data-layer.md): verify Dataverse entitlement, environment privileges, connector and CLI capabilities, capacity constraints and team access. Obtain the owner's storage decision before Phase 1.
+- If Dataverse is approved, define authoritative records and Excel synchronization direction, keys, edit ownership and conflicts before implementation.
 
 - Which workbooks use structured tables?
 - How should multiple worksheets and arbitrary ranges be read?

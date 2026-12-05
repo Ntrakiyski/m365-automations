@@ -5,6 +5,8 @@
 
 ## Accepted architecture
 
+This remains the SharePoint baseline. [Decision 011](011-dataverse-data-layer.md) introduces a conditional Dataverse feasibility assessment; do not provision the lists before the owner confirms the storage path after Phase 0.
+
 Maintain two SharePoint Lists in a shared, access-controlled site:
 - JOB_QUEUE: one item per job, holding its current state.
 - JOB_EVENTS: append-only application-level audit events, linked to the job.

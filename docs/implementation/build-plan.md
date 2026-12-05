@@ -11,7 +11,8 @@ The initial task is a tooling capability assessment, not an inventory of Microso
 3. Distinguish operations supported directly by the CLI, operations requiring a workaround or another approved tool, operations requiring manual intervention, and operations that remain unverified. Separate CLI limitations from permissions, licensing or connector limitations. Do not equate extensive tenant access with full CLI capability.
 4. Use non-mutating checks and existing documentation first. Do not enumerate unrelated SharePoint sites, OneDrive files, mailboxes, tenant resources or employee access. Ask before creating a disposable test resource or modifying an existing flow to prove an uncertain capability.
 5. Produce a concise capability matrix with the relevant commands, evidence, limitations and recommended implementation approach. Include the engineering loop from implementation and test execution through run/action inspection, independent output verification, repair and retest. Distinguish proven, documented and unverified capabilities. Do not claim a capability is proven when it has only been documented or inferred.
-6. Stop after the assessment and report any genuine blockers. Do not begin provisioning or building new flows in this phase.
+6. Assess Dataverse as the preferred future data foundation using the existing employee identity. Verify license entitlement, environment and security roles, custom table/record capabilities, connector rights, CLI/plugin support and implications for team-facing Excel access. Follow [Decision 011](../decisions/011-dataverse-data-layer.md).
+7. Deliver the capability assessment and storage recommendation. Stop before provisioning or building new flows. Obtain owner approval for the selected storage path before Phase 1.
 
 ## Owner-provided SharePoint workspace
 
@@ -27,6 +28,8 @@ Dedicated SharePoint site
 |-- JOB_EVENTS (site list)
 ```
 
+The two lists shown are the accepted SharePoint baseline, not a provisioning instruction before the storage gate. If Dataverse is approved, revise the job storage plan first. SharePoint remains the document workspace.
+
 Folder names are illustrative. Add intake/processed subfolders, workbooks and other resources only where a use case needs them. Preserve existing business registers and their approved locations; do not move or duplicate them automatically. SharePoint lists are site-level resources, separate from document-library folders.
 
 The maintainer will define the intended access boundaries. Sharing the site must not expose sensitive attendance, mailbox, workbook or audit data to unauthorized users. Keep tenant-specific URLs, credentials and actual business records out of the public GitHub repository.
@@ -34,6 +37,8 @@ The maintainer will define the intended access boundaries. Sharing the site must
 Before Phase 1, obtain the designated site and target Power Platform Solution from the maintainer, and verify only the specific operations and connections needed to implement the approved scope. The requested shared mailbox and BOT account remain separate pending dependencies; do not block unrelated work on them.
 
 ## Phase 1 - Job tracking foundation
+
+**Storage gate:** Complete the Dataverse feasibility assessment and obtain the owner's storage decision before provisioning. The steps below describe the current SharePoint fallback/baseline. If Dataverse is approved, update the relevant decision, Job Manager contract and implementation steps before building.
 
 1. Create or confirm the two SharePoint Lists according to [Decision 006](../decisions/006-job-queue-and-audit.md).
 2. Implement the reusable Layer 2 Job Manager as a child flow in the Solution.
