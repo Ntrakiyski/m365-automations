@@ -4,9 +4,11 @@ Layer 4 represents complete business solutions composed from Layer 3 process mod
 
 The use cases below reflect the meeting requirements and current understanding. Unknowns and dependencies remain explicit; they should be confirmed with the business owners before implementation.
 
-## Job tracking rule across the use cases
+## Job tracking and business-record matching
 
-Each new inbound business request or work item creates a new top-level JOB_QUEUE row. For email-driven processes, subsequent emails belonging to the same request update that row and append technical/business events rather than creating duplicate top-level jobs. For file-driven processes, a new submission creates a job; a correction updates the existing job only when its relationship to the original request/reporting cycle can be reliably established. Separate requests remain separate jobs even when they share an Opportunity ID. Ambiguous matches require clarification.
+Each new inbound business request or work item creates a new top-level JOB_QUEUE row. For email-driven processes, subsequent emails belonging to the same request update that row and append technical/business events rather than creating duplicate top-level jobs. For file-driven processes, a new submission creates a job; a correction updates the existing job only when its relationship to the original request/reporting cycle can be reliably established. Separate requests remain separate jobs even when they share an Opportunity ID.
+
+Each use case keeps its own cloud Excel register as its business data source. The automation retrieves records and maps them using exact business identifiers such as Resource Request ID (RR ID) and Opportunity ID (OPI ID). The MVP does not link JOB_QUEUE rows to each other or create a global job relationship graph. For email follow-ups, use the Outlook conversation/thread ID first, then exact request identifiers such as RR ID for cross-thread matching. OPI ID identifies the related opportunity but does not by itself prove that two incoming resource requests are the same job. Ambiguous matches require human clarification. AI fuzzy matching is not required for the initial implementation.
 
 ## UC01 - Employee attendance and absence management
 
