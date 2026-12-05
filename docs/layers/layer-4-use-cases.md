@@ -4,6 +4,10 @@ Layer 4 represents complete business solutions composed from Layer 3 process mod
 
 The use cases below reflect the meeting requirements and current understanding. Unknowns and dependencies remain explicit; they should be confirmed with the business owners before implementation.
 
+## Job tracking rule across the use cases
+
+Each new inbound business request or work item creates a new top-level JOB_QUEUE row. For email-driven processes, subsequent emails belonging to the same request update that row and append technical/business events rather than creating duplicate top-level jobs. For file-driven processes, a new submission creates a job; a correction updates the existing job only when its relationship to the original request/reporting cycle can be reliably established. Separate requests remain separate jobs even when they share an Opportunity ID. Ambiguous matches require clarification.
+
 ## UC01 - Employee attendance and absence management
 
 ### Business objective
@@ -126,9 +130,9 @@ Maintain an up-to-date opportunity register from the team's Outlook-based work s
 - Work on an email or opportunity may continue over several days.
 - The team currently updates a cloud-hosted Excel tracker manually.
 
-### Proposed business entity
+### Job tracking interpretation
 
-Opportunity ID is the proposed main entity, subject to confirmation after reviewing the mailbox and workbook. If several independent tasks belong to one opportunity, task-level records may also be necessary.
+Each new incoming work request/email conversation creates a separate JOB_QUEUE row. Follow-up emails belonging to that same request update the existing row. Opportunity ID is stored as a business reference, not necessarily as the unique JOB_QUEUE key; multiple independent requests may relate to the same Opportunity ID.
 
 ### Proposed opportunity information
 
