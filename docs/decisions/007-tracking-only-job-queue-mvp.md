@@ -1,0 +1,60 @@
+# Decision 007 - Tracking-only job queue MVP
+
+- Status: Accepted
+- Date: 2026-12-05
+- Scope: Initial SharePoint job management capability
+
+## Decision
+
+Start with a tracking-only job queue using the two SharePoint Lists defined in Decision 006.
+
+- `JOB_QUEUE` stores the current state of each job.
+- `JOB_EVENTS` stores the append-only application-level event history.
+- Parent flows remain responsible for executing their own business process.
+- A reusable Layer 2 Job Manager child flow centralizes create, start, complete, fail, get and log operations.
+- Pending jobs are not automatically dispatched or scheduled.
+
+## Explicitly out of scope for the MVP
+
+- A separate dispatcher or worker pool.
+- Automatic job claiming and leases.
+- Automatic retry scheduling.
+- Priority-based scheduling.
+- A general-purpose job execution engine.
+
+A parent may explicitly initiate a new attempt. The Job Manager records that attempt or state transition; it does not independently execute the work.
+
+## Initial lifecycle
+
+```text
+Parent flow
+    |
+    v
+Create job -> Pending
+    |
+    v
+Start job -> Running
+    |
+    +----> Complete -> Completed
+    |
+    +----> Fail ----> Failed
+```
+
+Every state transition appends an event to `JOB_EVENTS`.
+
+## Rationale
+
+This gives the framework visibility into work that is waiting, running and finished without introducing a scheduler or worker architecture before it is needed. It is intentionally lighter than pg-boss or a transactional message broker.
+
+## Future expansion
+
+A dispatcher, leases, automatic retries, cancellation, priority scheduling and retention policies can be considered later. The initial implementation should not make these future options unnecessarily difficult, but must not build them preemptively.
+
+## Remaining implementation details
+
+- Define the exact Job Manager operation payloads and responses.
+- Define the minimum job fields and allowed status transitions.
+- Decide whether one job represents a complete business process, an individual flow run or another unit of work.
+- Define idempotency and partial-failure handling between the two SharePoint Lists.
+
+See [Decision 006 - SharePoint job queue and audit](006-job-queue-and-audit.md).
