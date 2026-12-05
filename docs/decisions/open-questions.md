@@ -63,7 +63,7 @@ This file separates current design direction from items that still require confi
 - Do the chosen triggers detect moves into a watched folder?
 - Is scheduled reconciliation required?
 - Is moving a source file from Non-Processed to Processed permitted as a lifecycle action?
-- Define the minimum Job Manager operation schemas and lifecycle.
+- Validate the Job Manager operation schemas and lifecycle against the target SharePoint connector and tenant.
 - Define detailed matching rules for any use-case-specific exceptions, especially cross-thread follow-ups and ambiguous file resubmissions.
 - Verify how to construct and store direct Power Automate run-history links, and confirm team permissions to open them.
 
