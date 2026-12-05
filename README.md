@@ -49,6 +49,7 @@ This is the current working architecture. It can evolve as implementation constr
 - [Decision 003 - Flow communication and concurrent execution](docs/decisions/003-flow-communication-and-concurrency.md)
 - [Decision 004 - Connection ownership and authentication](docs/decisions/004-connection-ownership.md)
 - [Decision 005 - Three-level configuration](docs/decisions/005-configuration-standard.md)
+- [Decision 006 - SharePoint job queue and audit](docs/decisions/006-job-queue-and-audit.md)
 - [Open decisions and questions](docs/decisions/open-questions.md)
 
 ## Current status
