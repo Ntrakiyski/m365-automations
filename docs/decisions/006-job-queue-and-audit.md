@@ -47,7 +47,13 @@ If multiple workers may claim the same job, require a conditional state transiti
 - Define logging coverage incrementally; avoid a recursive audit loop for the Job Manager itself.
 - No lists or flows have been provisioned as part of this documentation decision.
 
-References:
-- https://learn.microsoft.com/en-us/power-automate/create-child-flows
-- https://learn.microsoft.com/en-us/connectors/sharepoint/
-- https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/working-with-lists-and-list-items-with-rest
+## References
+
+- [Create child flows](https://learn.microsoft.com/en-us/power-automate/create-child-flows) — Reusable Job Manager invocation.
+- [SharePoint connector](https://learn.microsoft.com/en-us/connectors/sharepoint/) — List item creation, retrieval, update and REST actions.
+- [Working with lists and list items with REST](https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/working-with-lists-and-list-items-with-rest) — Conditional updates using ETag and If-Match.
+- [Add an index to a list or library column](https://support.microsoft.com/en-us/sharepoint/data-and-lists/add-an-index-to-a-list-or-library-column) — Efficient indexed queue queries.
+- [Edit list settings](https://support.microsoft.com/en-us/sharepoint/lists/data-and-lists/edit-list-settings) — Column settings, unique values and indexing.
+- [Power Automate limits and configuration](https://learn.microsoft.com/en-us/power-automate/limits-and-config) — Concurrency and platform constraints.
+
+These references describe building blocks, not a native transactional SharePoint job broker.
