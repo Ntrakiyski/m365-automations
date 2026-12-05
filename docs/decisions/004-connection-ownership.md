@@ -37,3 +37,12 @@ The framework maintainer has submitted requests for a dedicated BOT account and 
 ## Remaining decisions
 
 The precise BOT account and mailbox configuration, future production identity, backup ownership and resource-specific exceptions are not yet finalized.
+
+## References
+
+- [Share a cloud flow](https://learn.microsoft.com/en-us/power-automate/create-team-flows) — Co-ownership, run-only sharing and connections.
+- [Guide to cloud flow sharing and permissions](https://learn.microsoft.com/en-us/power-automate/guide-to-cloud-flow-sharing-permissions) — Distinguish owner and run-only permissions.
+- [Change the owner of a cloud flow](https://learn.microsoft.com/en-us/power-automate/change-cloud-flow-owner) — Ownership transfer and licensing.
+- [Connection references](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-connection-reference) — Connection configuration in solutions.
+- [Service principal owned flows](https://learn.microsoft.com/en-us/power-automate/service-principal-support) — Future identity option, not an assumption about the requested BOT account.
+- [Office 365 Outlook connector](https://learn.microsoft.com/en-us/connectors/office365/) — Shared mailbox actions, triggers and restrictions.
