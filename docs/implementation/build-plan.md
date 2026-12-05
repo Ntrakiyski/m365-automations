@@ -2,14 +2,36 @@
 
 This plan is intentionally incremental. It is a build order, not permission to create tenant resources without checking the target environment and access.
 
-## Phase 0 - Inspect the environment
+## Phase 0 - Assess the existing CLI and skills
 
-1. Inspect the available Power Platform environment and existing Solutions.
-2. Confirm the target Solution for new framework flows. Do not assume its name.
-3. Confirm the SharePoint site that can host JOB_QUEUE and JOB_EVENTS.
-4. Inspect the maintainer's existing connections and connector availability.
-5. Confirm the current status of the requested `jarvis.agent` shared mailbox and BOT account. Do not block unrelated development while requests are pending.
-6. Report missing permissions, licensing or connector capabilities before designing around them.
+The initial task is a tooling capability assessment, not an inventory of Microsoft 365 data or tenant-wide access.
+
+1. Identify the CLI, installed version, existing skills, commands and supported Power Automate operations. Read their help, documentation and existing Flow 1 implementation where available.
+2. Establish what the existing tooling can do for solution-aware flows, independent event-triggered flows, child flows and their invocation, connector actions, connection references, environment variables, configuration JSON, HTTP triggers/actions, flow enable/disable, execution/testing and run-history links.
+3. Distinguish operations supported directly by the CLI, operations requiring a workaround or another approved tool, operations requiring manual intervention, and operations that remain unverified. Separate CLI limitations from permissions, licensing or connector limitations. Do not equate extensive tenant access with full CLI capability.
+4. Use non-mutating checks and existing documentation first. Do not enumerate unrelated SharePoint sites, OneDrive files, mailboxes, tenant resources or employee access. Ask before creating a disposable test resource or modifying an existing flow to prove an uncertain capability.
+5. Produce a concise capability matrix with the relevant commands, evidence, limitations and recommended implementation approach. Do not claim a capability is proven when it has only been documented or inferred.
+6. Stop after the assessment and report any genuine blockers. Do not begin provisioning or building new flows in this phase.
+
+## Owner-provided SharePoint workspace
+
+The framework maintainer intends to create a dedicated SharePoint site and provide its location when ready. Use that site as the initial workspace rather than discovering or selecting unrelated sites. The proposed structure is:
+
+```text
+Dedicated SharePoint site
+|-- Documents (document library)
+|   |-- UC01-Attendance
+|   |-- UC02-Resource-Requests
+|   |-- UC03-Opportunity-Tracking
+|-- JOB_QUEUE (site list)
+|-- JOB_EVENTS (site list)
+```
+
+Folder names are illustrative. Add intake/processed subfolders, workbooks and other resources only where a use case needs them. Preserve existing business registers and their approved locations; do not move or duplicate them automatically. SharePoint lists are site-level resources, separate from document-library folders.
+
+The maintainer will define the intended access boundaries. Sharing the site must not expose sensitive attendance, mailbox, workbook or audit data to unauthorized users. Keep tenant-specific URLs, credentials and actual business records out of the public GitHub repository.
+
+Before Phase 1, obtain the designated site and target Power Platform Solution from the maintainer, and verify only the specific operations and connections needed to implement the approved scope. The requested shared mailbox and BOT account remain separate pending dependencies; do not block unrelated work on them.
 
 ## Phase 1 - Job tracking foundation
 
