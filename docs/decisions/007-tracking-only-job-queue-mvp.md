@@ -11,7 +11,7 @@ Start with a tracking-only job queue using the two SharePoint Lists defined in D
 - `JOB_QUEUE` stores the current state of each job.
 - `JOB_EVENTS` stores the append-only application-level event history and technical links for each meaningful L1/L2 flow execution.
 - Parent flows remain responsible for executing their own business process.
-- A reusable Layer 2 Job Manager child flow centralizes the operations defined in [Job Manager contract](../patterns/job-manager-contract.md).
+- A reusable Layer 2 Job Manager child flow centralizes the operations defined in [Job Manager contract](../patterns/job-manager-contract.md), including explicit parent-initiated retry but no automatic retry scheduling.
 - Pending jobs are not automatically dispatched or scheduled.
 
 ## Explicitly out of scope for the MVP
