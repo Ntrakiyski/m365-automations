@@ -1,5 +1,7 @@
 # Copilot instructions for M365 Automations
 
+Follow the root [AGENTS.md](../AGENTS.md) for the responsibility split, working method, task-specific skills and handoff requirements. The owner and ChatGPT define business requirements; the developer implements and validates them. Read the relevant skill in `.github/skills/` for CLI assessment, implementation or validation. Do not change business specifications without owner approval.
+
 Before making changes, read:
 1. `/rules.md` - mandatory project guardrails.
 2. `/README.md` - repository map and current status.

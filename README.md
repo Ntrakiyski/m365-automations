@@ -34,6 +34,8 @@ This is the current working architecture. It can evolve as implementation constr
 ## Start here
 
 - [Project rules](rules.md)
+- [Coding agent guide](AGENTS.md)
+- [Project agent skills](.github/skills/)
 - [Copilot repository instructions](.github/copilot-instructions.md)
 - [Implementation build plan](docs/implementation/build-plan.md)
 - [Business flow requirements library](docs/flows/index.md)
