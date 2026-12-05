@@ -33,6 +33,8 @@ This file separates current design direction from items that still require confi
 
 - [Decision 005 - Three-level configuration](005-configuration-standard.md): accepted. Global environment variables, flow configuration JSON and runtime parameters.
 
+- [Decision 006 - SharePoint job queue and audit](006-job-queue-and-audit.md): two-list architecture accepted; lightweight Job Manager proposed.
+
 ## Questions to resolve
 
 ### Architecture and orchestration
@@ -57,7 +59,7 @@ This file separates current design direction from items that still require confi
 - Do the chosen triggers detect moves into a watched folder?
 - Is scheduled reconciliation required?
 - Is moving a source file from Non-Processed to Processed permitted as a lifecycle action?
-- What processing registry will prevent repeat processing?
+- Implement duplicate protection and job state transitions using the accepted JOB_QUEUE / JOB_EVENTS design; confirm the Job Manager contract and decide whether automatic dispatch is needed later.
 
 ### Excel and storage
 
