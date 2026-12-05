@@ -51,3 +51,11 @@ External webhook payloads may have provider-specific schemas. Validate and norma
 The envelope is accepted. Exact ID generation, allowed status values, error object schema, optional metadata and asynchronous completion semantics can be finalized when the first reusable flows are implemented.
 
 See [Reusable flow contracts](../patterns/flow-contracts.md).
+
+## References
+
+- [Create child flows](https://learn.microsoft.com/en-us/power-automate/create-child-flows) — Native invocation inputs and response actions.
+- [Data operations in Power Automate](https://learn.microsoft.com/en-us/power-automate/data-operations) — Compose and Parse JSON implementation.
+- [OAuth authentication for HTTP request triggers](https://learn.microsoft.com/en-us/power-automate/oauth-authentication) — Authenticated HTTP entry points.
+
+The common JSON envelope is a project-specific design decision, not a Microsoft-defined standard.
