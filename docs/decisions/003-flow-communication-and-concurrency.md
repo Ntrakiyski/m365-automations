@@ -61,3 +61,4 @@ Apply concurrency control or serialization at the narrowest point that protects 
 - [Power Automate limits and configuration](https://learn.microsoft.com/en-us/power-automate/limits-and-config)
 - [Microsoft Graph workbook best practices](https://learn.microsoft.com/en-us/graph/workbook-best-practice)
 - [Excel Online (Business) connector](https://learn.microsoft.com/en-us/connectors/excelonlinebusiness/)
+- [OAuth authentication for HTTP request triggers](https://learn.microsoft.com/en-us/power-automate/oauth-authentication) — Restrict access to HTTP-triggered flows.
