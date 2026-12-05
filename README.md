@@ -31,6 +31,12 @@ LAYER 4 - COMPLETE USE CASES
 
 This is the current working architecture. It can evolve as implementation constraints are discovered.
 
+## Start here
+
+- [Project rules](rules.md)
+- [Copilot repository instructions](.github/copilot-instructions.md)
+- [Implementation build plan](docs/implementation/build-plan.md)
+
 ## Documentation
 
 - [Architecture overview](docs/architecture/overview.md)
@@ -41,6 +47,7 @@ This is the current working architecture. It can evolve as implementation constr
 - [Layer 4 - Complete use cases](docs/layers/layer-4-use-cases.md)
 - [Flow communication: child flows and HTTP](docs/patterns/flow-communication.md)
 - [Reusable flow contracts](docs/patterns/flow-contracts.md)
+- [Job Manager contract](docs/patterns/job-manager-contract.md)
 - [Configuration and connections](docs/patterns/configuration-and-connections.md)
 - [Cloud files, SharePoint, OneDrive and Excel](docs/patterns/cloud-files-and-connectors.md)
 - [Flow 1 - Personal email forwarding](docs/flows/flow-1-email-forwarding.md)
@@ -54,6 +61,7 @@ This is the current working architecture. It can evolve as implementation constr
 - [Decision 008 - Business-facing jobs and Power Automate run links](docs/decisions/008-business-jobs-and-run-links.md)
 - [Decision 009 - Business request job creation and grouping](docs/decisions/009-business-request-job-grouping.md)
 - [Decision 010 - Follow-up matching without cross-use-case job links](docs/decisions/010-follow-up-matching.md)
+- [Implementation build plan](docs/implementation/build-plan.md)
 - [Open decisions and questions](docs/decisions/open-questions.md)
 
 ## Current status
