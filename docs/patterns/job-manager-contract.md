@@ -204,6 +204,7 @@ For a failed operation, return `status: "error"` and a sanitized error object. T
 |---|---|
 | Title | Business-readable job title |
 | JobId | Unique text identifier; indexed and enforce unique values if supported |
+| CorrelationId | End-to-end process correlation identifier, stable across related flow runs |
 | UseCaseCode | UC01, UC02 or UC03 |
 | SourceType | Email, File, Manual or other approved source |
 | SourceItemId | Original email message ID or file item ID |
