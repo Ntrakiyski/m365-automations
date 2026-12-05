@@ -9,7 +9,7 @@ Maintain two SharePoint Lists in a shared, access-controlled site:
 - JOB_QUEUE: one item per job, holding its current state.
 - JOB_EVENTS: append-only application-level audit events, linked to the job.
 
-The control plane provides business-facing visibility into pending, running, completed and failed end-to-end work. The main row describes the business process in terms the team recognizes, not an individual technical flow execution. Examples include a resource request, an opportunity workflow or a monthly attendance import. The exact business key and grouping rule are use-case-specific.
+The control plane provides business-facing visibility into pending, running, completed and failed end-to-end work. The main row describes the incoming business request/work item in terms the team recognizes, not an individual technical flow execution. Every new inbound business request/email (or equivalent file submission) creates a new row. Follow-up emails belonging to that same request update the existing row and append events. Separate requests remain separate rows even if they share an Opportunity ID or another broader business reference. Exact matching rules are use-case-specific; ambiguous associations require clarification.
 
 When a user opens a job, its related JOB_EVENTS must show the meaningful processing stages and the exact Power Automate flow run that executed each stage. Store the flow name/code, layer, environment identifier, flow identifier, run identifier, run timestamp/status and a clickable direct run-history URL where available. This lets a maintainer open the exact run for debugging. A link does not grant access: viewers must already have permission to the Power Automate environment, flow and run.
 
@@ -38,7 +38,7 @@ Candidate JOB_QUEUE fields: JobId (unique indexed text), CorrelationId, TargetFl
 
 Candidate JOB_EVENTS fields: EventId (unique indexed text), JobId (indexed text), RequestId, EventType, Layer (L1/L2/L3), FlowCode, FlowName, EnvironmentId, FlowId, FlowRunId, FlowRunUrl (hyperlink), StartedAt, FinishedAt, Status, ErrorSummary, SanitizedDetails. Keep one event per meaningful flow execution or business-process milestone, not every internal Power Automate action.
 
-The JOB_QUEUE item should provide a business-friendly title, use-case/process type, business reference, overall status, current stage, start/finish times and an owner or team where appropriate. Its detail experience should expose the related JOB_EVENTS for that JobId. A simple first version can link to a filtered JOB_EVENTS view; a customized SharePoint/Power Apps form can present the timeline inline later.
+The JOB_QUEUE item should provide a business-friendly title, use-case/process type, business reference(s), source conversation/file reference, overall status, current stage, start/finish times and an owner or team where appropriate. Its detail experience should expose the related JOB_EVENTS for that JobId. A simple first version can link to a filtered JOB_EVENTS view; a customized SharePoint/Power Apps form can present the timeline inline later.
 
 Each state change should append a corresponding audit event. Append-only is an application convention, not a guarantee of tamper-proof storage; restrict permissions accordingly. SharePoint does not provide an atomic transaction spanning the two lists. Test partial failures and use stable operation/event identifiers for safe retries and reconciliation. Do not silently report successful completion if a required audit write failed.
 
