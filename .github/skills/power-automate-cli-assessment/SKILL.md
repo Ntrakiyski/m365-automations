@@ -7,6 +7,45 @@ description: Assess or troubleshoot the existing Power Automate CLI, installed s
 
 Read [AGENTS.md](../../../AGENTS.md) and [Phase 0](../../../docs/implementation/build-plan.md). The input is the installed CLI and existing skills, plus the required project capabilities. The output is an evidence-based technical capability matrix, not a tenant-wide access audit.
 
+## Tool candidates and constraints
+
+Assess these tools in the actual **local** GitHub Copilot app or CLI session. Use the existing employee identity; assume no Entra application registration, administrator privileges, admin assistance, or new consent grants. The requested shared mailbox and BOT account remain pending. A tool being installed does not prove that its required operations are authorized or functional.
+
+| Tool | Priority | What to validate |
+|---|---|---|
+| GitHub Copilot desktop app or CLI | Required (choose one local agent surface) | Repository instructions, project skills, plugin/MCP discovery, terminal access, execution and tool approval settings. |
+| Microsoft Power Automate plugin (FlowAgent MCP) | Primary | Flow creation and editing, solution-aware flows, child-flow creation/invocation, connectors and connections, publish/disable, validation, run history, action-level errors, safe retest and repair. |
+| Azure CLI (`az`) | Required by Power Automate plugin | Existing work-account sign-in and ability to obtain a Power Automate token without exposing token contents. |
+| Node.js | Required by plugin (18+ per current documentation) | Installed compatible runtime; use the supported version for the installed plugin. |
+| Power Platform CLI (`pac`) | High | Interactive user authentication, authorized Solution operations, connection references/environment variables where supported, solution export/import/packaging. |
+| Microsoft Dataverse plugin | Optional | Solution management gaps only; verify environment and privileges before recommending it. |
+| GitHub CLI (`gh`) and Git | Useful | Local repository operations, commits and review workflow; do not file public diagnostics containing corporate information. |
+
+Official setup commands for reference; inspect existing installation first and obtain approval before installing or changing tools. In the desktop app use Customize > Plugins or the official plugin install link instead of assuming CLI installation is required.
+
+```bash
+copilot plugin marketplace add microsoft/power-platform-skills
+copilot plugin install power-automate@power-platform-skills
+az login --allow-no-subscriptions
+az account get-access-token --resource https://service.flow.microsoft.com --query expiresOn --output tsv
+pac auth create
+```
+
+The token check outputs expiry only. Do not print or persist access tokens. PAC interactive authentication may require user sign-in. Use the intended environment when a target is supplied. For the Power Automate plugin check /setup, /create-flow, /build-flow, /manage-flows, /debug-flow and /diagnose-flow as available in the installed version. Keep assessment non-mutating; do not invoke build, publish, repair or execution operations during Phase 0 without explicit approval.
+
+### Avoid as default dependencies
+
+- CLI for Microsoft 365 (PnP `m365`): requires an Entra application registration; exclude unless an existing approved application and delegated permissions are supplied.
+- Custom Microsoft Graph apps, new app registrations, service principals, admin consent and privileged PowerShell/admin commands: outside the current access model. Do not attempt to bypass tenant restrictions.
+- Do not use `pac power-automate` as the assumed maker flow-authoring interface; inspect its actual commands and privilege requirements. Prefer the official Power Automate plugin for flow authoring.
+- Do not install every Power Platform plugin or introduce extra infrastructure. Use standard Microsoft connectors for runtime Outlook, SharePoint and Excel operations.
+
+### End-to-end autonomy assessment
+
+Evaluate the ability to close the engineering loop: read requirements -> implement -> validate definition -> run approved test -> inspect flow run/action errors -> independently verify expected business output in the approved destination -> repair -> retest -> document evidence. Check each link separately, including solution-aware child flows, run history and direct links, SharePoint list/schema/folder provisioning, and Excel read/write verification. A successful save, publish, or HTTP acknowledgement is not proof of correct business behavior.
+
+Report which steps Copilot can perform autonomously, which require approved test resources or user intervention, and which remain unsupported. Escalate only for genuine blockers, business decisions, necessary permissions, interactive authentication or approval boundaries. Do not promise full autonomy or work around security policy. Use bounded repair/retest cycles during approved implementation, not Phase 0.
+
 ## Procedure
 
 1. Identify the actual CLI and version, existing relevant skills, and their available command/help documentation. Inspect only the tooling and approved existing implementation, including [Flow 1](../../../docs/flows/flow-1-email-forwarding.md) where useful. Do not invent a CLI name, syntax or flag.
@@ -30,3 +69,10 @@ Summarize proven capabilities, unresolved items, and recommended technical appro
 - [Flow communication](../../../docs/patterns/flow-communication.md)
 - [Configuration and connections](../../../docs/patterns/configuration-and-connections.md)
 - [Power Automate documentation](https://learn.microsoft.com/en-us/power-automate/)
+- [Official Power Automate plugin](https://microsoft.github.io/power-platform-skills/plugins/power-automate/)
+- [Plugin setup and limitations](https://learn.microsoft.com/en-us/power-automate/power-automate-plugin-external-tools)
+- [PAC authentication](https://learn.microsoft.com/en-us/power-platform/developer/cli/reference/auth)
+- [PAC solution commands](https://learn.microsoft.com/en-us/power-platform/developer/cli/reference/solution)
+- [Optional Dataverse plugin](https://microsoft.github.io/power-platform-skills/plugins/dataverse/)
+- [PnP CLI authentication requirements](https://pnp.github.io/cli-microsoft365/user-guide/connecting-microsoft-365/)
+- [Copilot app customizations](https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app)
