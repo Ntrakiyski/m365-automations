@@ -57,7 +57,7 @@ The selected backend, model, file-transfer mechanism and data-handling requireme
 |---|---|---|
 | L2.18 | Send email | Send an email using a configured mailbox, initially `jarvis.agent`. |
 | L2.19 | Request clarification | Ask an owner or agreed contact to resolve missing or ambiguous information. |
-| L2.20 | Job management and processing history | Reusable tracking-only Job Manager for JOB_QUEUE state and JOB_EVENTS audit events. Parent flows control execution; no dispatcher in the MVP. See [Decision 006](../decisions/006-job-queue-and-audit.md). |
+| L2.20 | Job management and processing history | Reusable tracking-only Job Manager for JOB_QUEUE state and JOB_EVENTS audit events. Parent flows control execution; no dispatcher in the MVP. See [Job Manager contract](../patterns/job-manager-contract.md) and [Decision 006](../decisions/006-job-queue-and-audit.md). |
 | L2.21 | Duplicate detection | Identify repeated events, messages or submissions and prevent duplicate records. |
 | L2.22 | Error handling and retry | Handle failures and safely retry incomplete processing. |
 | L2.23 | Processing notifications | Notify relevant people about completion, exceptions or required action. |
