@@ -17,7 +17,7 @@ Keep the first implementation lightweight and expand as actual workloads require
 
 ## Tracking-only MVP: reusable Layer 2 Job Manager
 
-Centralize queue and audit mutations in one solution-aware child flow, using the existing request/response contract and standard SharePoint connector. Other flows call the Job Manager instead of independently writing to these lists. Reuse its configured connection. The operation names and payloads are defined in the [Job Manager contract](../patterns/job-manager-contract.md). A parent may explicitly initiate a new attempt; there is no automatic retry engine in this MVP.
+Centralize queue and audit mutations in one solution-aware child flow, using the existing request/response contract and standard SharePoint connector. Other flows call the Job Manager instead of independently writing to these lists. Reuse its configured connection. The operation names and payloads are defined in the [Job Manager contract](../patterns/job-manager-contract.md). A parent may explicitly initiate a new attempt through the `retry` operation; there is no automatic retry engine in this MVP.
 
 The parent flow remains responsible for executing the business work. The Job Manager only records and returns job state; it does not dispatch, schedule, claim or execute pending jobs.
 
