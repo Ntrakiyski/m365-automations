@@ -9,7 +9,7 @@
 Start with a tracking-only job queue using the two SharePoint Lists defined in Decision 006.
 
 - `JOB_QUEUE` stores the current state of each job.
-- `JOB_EVENTS` stores the append-only application-level event history.
+- `JOB_EVENTS` stores the append-only application-level event history and technical links for each meaningful L1/L2 flow execution.
 - Parent flows remain responsible for executing their own business process.
 - A reusable Layer 2 Job Manager child flow centralizes create, start, complete, fail, get and log operations.
 - Pending jobs are not automatically dispatched or scheduled.
@@ -40,7 +40,7 @@ Start job -> Running
     +----> Fail ----> Failed
 ```
 
-Every state transition appends an event to `JOB_EVENTS`.
+Every state transition appends an event to `JOB_EVENTS`. Each meaningful Layer 1 or Layer 2 flow execution also records its flow identity, run identity, outcome and a direct Power Automate run-history link where available.
 
 ## Rationale
 
@@ -54,7 +54,7 @@ A dispatcher, leases, automatic retries, cancellation, priority scheduling and r
 
 - Define the exact Job Manager operation payloads and responses.
 - Define the minimum job fields and allowed status transitions.
-- Decide whether one job represents a complete business process, an individual flow run or another unit of work.
+- Define the business identifier/grouping rule for each use case (for example Resource Request ID, Opportunity ID or attendance reporting period). The top-level job is an end-to-end business process instance, not an individual L1/L2 run.
 - Define idempotency and partial-failure handling between the two SharePoint Lists.
 
 See [Decision 006 - SharePoint job queue and audit](006-job-queue-and-audit.md).
