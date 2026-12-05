@@ -38,7 +38,7 @@ No `dispatch`, `schedule`, `claim` or `lease` operation exists in the MVP. A par
 ```json
 {
   "requestId": "unique-invocation-id",
-  "correlationId": "job-id",
+  "correlationId": "process-correlation-id",
   "source": "L3.01",
   "payload": {
     "operation": "create",
@@ -59,7 +59,7 @@ No `dispatch`, `schedule`, `claim` or `lease` operation exists in the MVP. A par
 }
 ```
 
-For `create`, the Job Manager generates a unique `jobId` and returns it. The caller uses that JobId in `payload.jobId` for subsequent operations. The caller keeps the end-to-end `correlationId` stable across the business process; do not replace it with a new value for each child-flow call.
+For `create`, the Job Manager generates a unique `jobId` and returns it. The caller uses that JobId in `payload.jobId` for subsequent operations. The caller keeps the end-to-end `correlationId` stable across the business process; do not replace it with a new value for each child-flow call. The JobId identifies the business-facing queue row; the CorrelationId connects all related flow runs for that process.
 
 For subsequent operations, the common request envelope remains the same. Capability-specific fields belong inside `payload`.
 
@@ -84,7 +84,7 @@ Optional:
 - `job.currentStage`
 - `job.summary`
 
-Initial status is `Pending`. CreatedAt should use the SharePoint system-created timestamp unless the business process needs a distinct source-received timestamp.
+Initial status is `Pending`. CreatedAt should use the SharePoint system-created timestamp unless the business process needs a distinct source-received timestamp. Use `UseCaseCode + SourceItemId` as the create idempotency key when SourceItemId is available, so duplicate trigger deliveries return the existing job rather than creating duplicate rows. For a follow-up message with a different SourceItemId, call `find` by conversation ID or exact request reference before creating a job.
 
 ### find
 
@@ -98,7 +98,7 @@ Rules:
 - If exactly one result exists, return its JobId.
 - If no result exists, return `matchStatus: "not_found"`.
 - If multiple results exist, return `matchStatus: "ambiguous"` with safe identifiers for clarification.
-- Never use OPI alone to merge separate resource requests.
+- Never use OPI alone to merge separate incoming requests into one job. OPI is a related business reference, not a request-level identity.
 
 ### update
 
@@ -216,6 +216,7 @@ For a failed operation, return `status: "error"` and a sanitized error object. T
 | Owner | SharePoint person field, optional |
 | Summary | Short business-facing result/progress |
 | ErrorSummary | Sanitized short error |
+| AttemptCount | Number of explicit processing attempts; initialize to 0 and increment only on an explicit retry |
 | StartedAt / FinishedAt | Process timestamps |
 
 Use SharePoint's built-in Created/Modified fields where suitable instead of duplicating them without a requirement.
