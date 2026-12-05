@@ -4,13 +4,13 @@ This plan is intentionally incremental. It is a build order, not permission to c
 
 ## Phase 0 - Assess the existing CLI and skills
 
-The initial task is a tooling capability assessment, not an inventory of Microsoft 365 data or tenant-wide access.
+The initial task is a tooling capability assessment, not an inventory of Microsoft 365 data or tenant-wide access. Follow the [CLI assessment skill](../../.github/skills/power-automate-cli-assessment/SKILL.md) for the candidate tools, exclusions, delegated-authentication constraints and end-to-end autonomy checklist. Use a local Copilot desktop app or CLI session; do not assume Entra app registration or administrator assistance is available.
 
 1. Identify the CLI, installed version, existing skills, commands and supported Power Automate operations. Read their help, documentation and existing Flow 1 implementation where available.
 2. Establish what the existing tooling can do for solution-aware flows, independent event-triggered flows, child flows and their invocation, connector actions, connection references, environment variables, configuration JSON, HTTP triggers/actions, flow enable/disable, execution/testing and run-history links.
 3. Distinguish operations supported directly by the CLI, operations requiring a workaround or another approved tool, operations requiring manual intervention, and operations that remain unverified. Separate CLI limitations from permissions, licensing or connector limitations. Do not equate extensive tenant access with full CLI capability.
 4. Use non-mutating checks and existing documentation first. Do not enumerate unrelated SharePoint sites, OneDrive files, mailboxes, tenant resources or employee access. Ask before creating a disposable test resource or modifying an existing flow to prove an uncertain capability.
-5. Produce a concise capability matrix with the relevant commands, evidence, limitations and recommended implementation approach. Do not claim a capability is proven when it has only been documented or inferred.
+5. Produce a concise capability matrix with the relevant commands, evidence, limitations and recommended implementation approach. Include the engineering loop from implementation and test execution through run/action inspection, independent output verification, repair and retest. Distinguish proven, documented and unverified capabilities. Do not claim a capability is proven when it has only been documented or inferred.
 6. Stop after the assessment and report any genuine blockers. Do not begin provisioning or building new flows in this phase.
 
 ## Owner-provided SharePoint workspace
