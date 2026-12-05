@@ -9,11 +9,15 @@
 The main `JOB_QUEUE` row represents an end-to-end business process instance that the business team recognizes. It does not represent an individual L1/L2 flow run.
 
 Examples:
-- A resource request being processed.
-- An opportunity being managed.
-- A monthly employee attendance import/reporting cycle.
+- A new resource request email/request being processed.
+- A new opportunity-related work request/email conversation being handled (Opportunity ID is a related business reference; separate requests under the same Opportunity ID can have separate jobs).
+- An incoming employee attendance export/submission for a reporting cycle.
 
-The exact business identifier and grouping rule are defined per use case. For example, the business key may be a Resource Request ID, an Opportunity ID or a reporting period, depending on the process.
+**Job creation rule:** every new incoming business request/email (or equivalent inbound work item such as a file submission) creates a new top-level job row. Subsequent emails that belong to the same request update that existing job and append new events; they do not create another top-level row. A genuinely new independent request creates a new row, even if it relates to the same broader opportunity or customer.
+
+The source conversation/thread identifier and message identifiers should be captured where available to associate replies with the original request. Business identifiers such as Resource Request ID and Opportunity ID are useful references for matching and display, but should not automatically collapse separate requests into one job. Exact matching and ambiguous cross-thread follow-up rules are use-case-specific; when the relationship is uncertain, request human clarification rather than silently merging jobs.
+
+For file-driven processes, an inbound file submission is the equivalent work item. A correction or resubmission should update the existing job only when it can be reliably identified as belonging to the same request/reporting cycle; otherwise treat it as a new submission and preserve the source reference.
 
 ## Business-facing job overview
 
